@@ -1,0 +1,290 @@
+/* =====================================================
+   VARIÁVEIS
+===================================================== */
+:root {
+  --cor-primaria: #635bff;
+  --cor-primaria-hover: #7b75ff;
+  --cor-bg: #0f0f17;
+  --cor-card: #161622;
+  --cor-texto: #e0e0ff;
+  --cor-texto-sec: #a0a0cc;
+  --cor-borda: #2a2a3a;
+  --raio: 20px;
+  --sombra: 0 10px 30px rgba(0, 0, 0, 0.4);
+  --transicao: all 0.4s ease;
+}
+
+/* =====================================================
+   BASE
+===================================================== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--cor-bg);
+  color: var(--cor-texto);
+  line-height: 1.7;
+  font-size: 16px;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* =====================================================
+   TIPOGRAFIA E ÍCONES
+===================================================== */
+h1 { font-size: 2.8rem; font-weight: 700; margin-bottom: 0.5rem; }
+h2 { font-size: 2.1rem; font-weight: 600; margin-bottom: 2rem; position: relative; }
+h3 { font-size: 1.4rem; font-weight: 600; color: var(--cor-texto); }
+
+.gradient-icon {
+  background: linear-gradient(90deg, #635bff, #a78bff);
+  -webkit-background-clip: text;  /* para Safari e navegadores antigos */
+  background-clip: text;          /* ← versão padrão (adicionar esta linha) */
+  -webkit-text-fill-color: transparent;
+  color: transparent;             /* opcional: alguns recomendam adicionar também */
+  margin-right: 10px;
+}
+
+.text-red { color: #ff6b6b; }
+
+/* =====================================================
+   HEADER
+===================================================== */
+.header {
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  text-align: center;
+  padding: 140px 20px 100px;
+  color: white;
+}
+
+.perfil-foto {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 5px solid var(--cor-primaria);
+  box-shadow: 0 0 40px rgba(99, 91, 255, 0.4);
+  margin-bottom: 24px;
+}
+
+.subtitle {
+  font-size: 1.4rem;
+  opacity: 0.95;
+  margin-bottom: 12px;
+}
+
+.skills-highlight {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  font-weight: 500;
+}
+
+.skills-highlight i {
+  margin-right: 8px;
+  color: var(--cor-primaria);
+}
+
+/* =====================================================
+   NAV
+===================================================== */
+.nav {
+  background: rgba(22, 22, 34, 0.8);
+  backdrop-filter: blur(10px);
+  padding: 20px 0;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.nav a {
+  color: var(--cor-texto-sec);
+  text-decoration: none;
+  margin: 0 18px;
+  font-weight: 500;
+  font-size: 1.05rem;
+  transition: var(--transicao);
+  padding: 8px 0;
+}
+
+.nav a:hover {
+  color: var(--cor-primaria);
+}
+
+.nav a i {
+  margin-right: 8px;
+  color: var(--cor-primaria);
+}
+
+/* =====================================================
+   SEÇÕES
+===================================================== */
+.main { padding: 60px 0; }
+
+.section {
+  background: var(--cor-card);
+  border-radius: var(--raio);
+  padding: 50px 40px;
+  margin-bottom: 40px;
+  box-shadow: var(--sombra);
+  border: 1px solid var(--cor-borda);
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeUp 0.8s ease forwards;
+}
+
+.section:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 50px rgba(99, 91, 255, 0.15);
+}
+
+/* =====================================================
+   LISTAS PERSONALIZADAS
+===================================================== */
+.skills-grid,
+.certifications-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+}
+
+.skills-grid li,
+.certifications-grid li {
+  background: rgba(99, 91, 255, 0.1);
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(99, 91, 255, 0.2);
+  display: flex;
+  align-items: center;
+  font-weight: 500;
+}
+
+.skills-grid i,
+.certifications-grid i {
+  font-size: 1.4rem;
+  margin-right: 14px;
+  color: var(--cor-primaria);
+}
+
+.issuer {
+  display: block;
+  margin-top: 10px;
+  font-size: 0.9rem;
+  color: var(--cor-texto-sec);
+}
+
+/* =====================================================
+   EXPERIÊNCIAS
+===================================================== */
+.experience {
+  margin-bottom: 36px;
+  padding-bottom: 36px;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.experience:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.exp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.company-badge {
+  background: var(--cor-primaria);
+  color: white;
+  padding: 6px 14px;
+  border-radius: 30px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.period {
+  color: var(--cor-texto-sec);
+  font-size: 0.95rem;
+  display: block;
+  margin-bottom: 16px;
+}
+
+/* =====================================================
+   CONTATO
+===================================================== */
+.contact-list {
+  list-style: none;
+  font-size: 1.2rem;
+}
+
+.contact-list li {
+  margin-bottom: 20px;
+}
+
+.contact-list a {
+  color: var(--cor-primaria);
+  text-decoration: none;
+  font-weight: 500;
+  transition: var(--transicao);
+}
+
+.contact-list a:hover {
+  color: var(--cor-primaria-hover);
+  text-decoration: underline;
+}
+
+.contact-list i {
+  margin-right: 12px;
+  width: 24px;
+  color: var(--cor-primaria);
+}
+
+/* =====================================================
+   RODAPÉ
+===================================================== */
+.footer {
+  background: #0a0a10;
+  color: #666;
+  text-align: center;
+  padding: 40px 20px;
+  font-size: 0.95rem;
+}
+
+.footer .small {
+  margin-top: 8px;
+  font-size: 0.85rem;
+}
+
+/* =====================================================
+   ANIMAÇÃO
+===================================================== */
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* =====================================================
+   RESPONSIVO
+===================================================== */
+@media (max-width: 768px) {
+  h1 { font-size: 2.4rem; }
+  .perfil-foto { width: 140px; height: 140px; }
+  .nav a { display: block; margin: 12px 0; }
+  .section { padding: 40px 24px; }
+  .exp-header { flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 480px) {
+  .header { padding: 100px 20px 70px; }
+  .skills-grid, .certifications-grid { grid-template-columns: 1fr; }
+}
